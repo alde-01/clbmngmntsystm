@@ -1,0 +1,722 @@
+body {
+  margin: 0;
+  font-family: 'Segoe UI', sans-serif;
+  background: #1F2937;
+  color: #252525;
+
+}
+
+.dashboard-container {
+  display: flex;
+  min-height: 100vh;
+}
+
+.sidebar {
+  background: #161B22;
+  color: #E5E7EB;
+  padding: 2rem 1.5rem;
+  width: 260px;
+  min-height: 100vh;
+  box-shadow: 2px 0 12px rgba(0,0,0,0.1);
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+}
+
+.sidebar h2 {
+  margin-bottom: 2rem;
+  font-size: 1.6rem;
+  font-weight: 700;
+  text-align: center;
+  color:  #94b7ee;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  font-family: Cambria, Cochin, Georgia, Times, 'Times New Roman', serif;
+}
+
+.sidebar ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.sidebar li {
+  margin-bottom: 1rem;
+}
+
+.sidebar a {
+  display: block;
+  padding: 10px 14px;
+  border-radius: 6px;
+  color: #9CA3AF;
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 15px;
+  transition: all 0.3s ease;
+}
+
+.sidebar a:hover {
+  background: linear-gradient(135deg, #94b7ee, #4a65a1);
+  color: #ffffff;
+  transform: translateX(4px);
+  box-shadow: 0 2px 8px rgba(59, 130, 246, 0.3);
+}
+
+.sidebar a.active {
+  background: linear-gradient(135deg, #94b7ee, #4a65a1);
+  color: #ffffff !important;
+  box-shadow: 0 2px 8px rgba(59, 130, 246, 0.35);
+  transform: translateX(4px);
+}
+
+
+.content {
+  flex: 1;
+  padding: 2rem;
+}
+
+.card {
+  background: linear-gradient(135deg, #79a2e0, #2e4970); /* dark blue gradient */
+  border-radius: 8px;
+  padding: 1.5rem;
+  margin-bottom: 2rem;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.4);
+}
+
+.card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.action-button {
+  background-color: #2f456b;  /* deep blue button */
+  color: #dce6f9;             /* soft white-blue text */
+  padding: 0.5rem 1rem;
+  border-radius: 4px;
+  text-decoration: none;
+  border: 1px solid #3e5786;
+  font-weight: bold;
+  margin-top: 20px;
+  transition: 0.2s;
+}
+
+.action-button:hover {
+  background-color: #3b5a89;  /* brighter blue hover */
+}
+
+.status{ 
+  padding: 5px; 
+  border-radius: 10px; 
+  font-weight: bolder; 
+}
+
+.status.pending { 
+  color: #b45309; /* soft yellow */
+  font-weight: bold;
+}
+
+.status.performed { 
+  color: #065f46; /* neon green */
+  font-weight: bold;
+}
+
+.status.approved { 
+  color: #065f46; /* neon green */
+  font-weight: bold;
+}
+
+.status.rejected { 
+  color: #7f1d1d; /* modern soft red */
+  font-weight: bold;
+}
+
+.list {
+  list-style: none;
+  padding-left: 0;
+}
+
+.list li {
+  margin-bottom: 1rem;
+  line-height: 1.4;
+}
+
+.members-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 1rem;
+  font-size: 0.95rem;
+  background-color: #0f1a2b; /* deep navy */
+  margin-top: 15px;
+  border-radius: 8px;
+  overflow: hidden;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.3);
+}
+
+/* Table Header */
+.members-table thead {
+  background-color: #1e3358; /* muted navy blue */
+  color: #e8ecf4; /* soft white-blue text */
+}
+
+.members-table th,
+.members-table td {
+  padding: 0.75rem 1rem;
+  text-align: left;
+  border-bottom: 1px solid rgba(255,255,255,0.05); /* subtle divider */
+  color: #d5d9e3; /* light text for dark mode */
+}
+
+/* Hover Row */
+.members-table tbody tr:hover {
+  background-color: #16233b; /* lighter navy */
+}
+
+.members-table td .status {
+  display: inline-block;
+  padding: 0.3rem 0.6rem;
+  border-radius: 12px;
+  font-size: 0.85rem;
+  font-weight: bold;
+  text-transform: capitalize;
+}
+
+.members-table .action-button {
+  margin-right: 0.5rem;
+  padding: 0.4rem 0.8rem;
+  font-size: 0.85rem;
+}
+
+.modal-overlay {
+  display: none;
+  position: fixed;
+  top: 0; left: 0;
+  width: 100%; height: 100%;
+  background: rgba(13, 17, 23, 0.75); /* dark overlay */
+  justify-content: center;
+  align-items: center;
+  z-index: 9999;
+}
+
+.modal-overlay.active {
+  display: flex;
+}
+
+.modal-content {
+  background: #1F2937; /* deep blue-gray */
+  padding: 20px;
+  border-radius: 12px;
+  max-height: 80vh;
+  overflow-y: auto;
+  width: 90%;
+  max-width: 800px;
+  box-shadow: 0 0 25px rgba(0,0,0,0.45);
+  position: relative;
+  color: #E5E7EB; /* modern light text */
+  border: 1px solid rgba(148,183,238,0.25); /* subtle blue border */
+}
+
+.close-button {
+  position: absolute;
+  top: 10px;
+  right: 15px;
+  background: linear-gradient(135deg, #4a65a1, #94b7ee); /* same palette */
+  color: #0D1117;
+  border: none;
+  padding: 6px 14px;
+  font-size: 16px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-weight: bold;
+  box-shadow: 0 2px 10px rgba(148,183,238,0.4);
+}
+
+.close-button:hover {
+  opacity: 0.9;
+  transform: scale(1.04);
+}
+
+/* Form Styling */
+
+.event-form-container {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.event-form-group {
+  display: flex;
+  flex-direction: column;
+}
+
+.event-form-group label {
+  font-weight: 600;
+  color: #94b7ee; /* soft sky blue */
+  margin-bottom: 6px;
+}
+
+.event-form-group input {
+  padding: 10px;
+  border: 1px solid #4a65a1; /* blue border */
+  border-radius: 6px;
+  font-size: 15px;
+  width: 100%;
+  background: #161B22;
+  color: #E5E7EB;
+  box-sizing: border-box;
+}
+
+#eventModal .modal-content {
+  background-color: #1F2937; /* dark modern panel */
+  padding: 30px 24px;
+  border-radius: 12px;
+  max-height: 80vh;
+  overflow-y: auto;
+  width: 100%;
+  max-width: 420px;
+  margin: 0 auto;
+  box-shadow: 0 8px 24px rgba(148, 183, 238, 0.25); /* blue glow */
+  position: relative;
+  font-family: 'Segoe UI', sans-serif;
+  color: #E5E7EB;
+}
+
+#eventModal h3 {
+  margin-bottom: 20px;
+  font-size: 22px;
+  color: #94b7ee; /* highlight header */
+  text-align: center;
+}
+
+.event-form-button {
+  margin-top: 10px;
+  display: flex;
+  justify-content: center;
+}
+
+
+/* Announcement Modal */
+#announcementModal.modal-overlay {
+  display: none;
+  position: fixed;
+  top: 0; left: 0;
+  width: 100%; height: 100%;
+  background: rgba(13, 17, 23, 0.75);
+  justify-content: center;
+  align-items: center;
+  z-index: 9999;
+}
+
+#announcementModal.modal-overlay.active {
+  display: flex;
+}
+
+#announcementModal .modal-content {
+  background-color: #1F2A44; /* deep navy */
+  padding: 30px;
+  border-radius: 12px;
+  width: 95%;
+  max-width: 480px;
+  box-shadow: 0 8px 24px rgba(0,0,0,0.5);
+  position: relative;
+  font-family: 'Segoe UI', sans-serif;
+  color: #E5E7EB;
+}
+
+#announcementModal h3 {
+  margin-bottom: 20px;
+  font-size: 22px;
+  color: #94b7ee; /* highlight */
+  text-align: center;
+}
+
+.announcement-form {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+}
+
+.form-group label {
+  font-weight: 600;
+  color: #94b7ee; /* highlight header */
+  margin-bottom: 6px;
+}
+
+.form-group textarea,
+.form-group select,
+.form-group input[type="date"], 
+.form-group input[type="email"],
+.form-group input[type="password"],
+.form-group input[type="text"],
+.form-group input[type="time"] {
+  padding: 10px;
+  border: 1px solid #334155;
+  border-radius: 6px;
+  margin-bottom: 10px;
+  font-size: 15px;
+  width: 95%;
+  background-color: #0F172A;
+  color: #F1F5F9;
+}
+
+/* Announcement boxes */
+.announcement-boxes {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  margin-top: 16px;
+}
+
+.announcement-item {
+  background-color: #1E293B;
+  border: 1px solid #334155;
+  border-left: 6px solid #45484d; /* blue highlight */
+  padding: 16px;
+  border-radius: 8px;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.4);
+}
+
+.announcement-date {
+  font-size: 14px;
+  color: #94A3B8;
+  margin-bottom: 6px;
+}
+
+.announcement-message {
+  font-size: 16px;
+  color: #E2E8F0;
+  font-weight: 500;
+}
+
+/* Event boxes */
+.event-boxes {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  margin-top: 16px;
+}
+
+.event-item {
+  background-color: #fef6e4; /* soft cream from Palette C */
+  border: 1px solid #f1d9b0;
+  border-left: 6px solid #ff8e3c; /* vibrant orange accent */
+  padding: 16px;
+  border-radius: 8px;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+}
+
+.event-name {
+  font-size: 16px;
+  color: #0d0d0d; /* charcoal black */
+  margin-bottom: 6px;
+}
+
+.event-details {
+  font-size: 14px;
+  color: #4a4a4a; /* deep neutral gray */
+}
+
+.action-button.danger {
+  background-color: #d9376e; /* palette C bold pink-red */
+  color: #fff;
+}
+
+.action-button.danger:hover {
+  background-color: #c1285b; /* darker pink-red */
+}
+
+.action-button.danger i {
+  font-size: 14px;
+}
+
+.events-table {
+  width: 100%;
+  border-collapse: collapse;
+  background-color: #0f1a2e; /* deep navy background */
+  border-radius: 8px;
+  overflow: hidden;
+  margin-top: 15px;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.25);
+}
+
+.events-table thead {
+  background-color: #1e3358; /* muted navy blue */
+  color: #e8ecf4; /* soft white-blue text */
+}
+
+.events-table th,
+.events-table td {
+  padding: 0.75rem 1rem;
+  text-align: left;
+  border-bottom: 1px solid rgba(255,255,255,0.05); /* subtle divider */
+  color: #d5d9e3; /* light text */
+}
+
+/* Hover effect */
+.events-table tbody tr:hover {
+  background-color: #16233b; /* lighter navy */
+}
+
+/* Action buttons inside the events table (if any) */
+.events-table .action-button {
+  margin-right: 0.5rem;
+  padding: 0.4rem 0.8rem;
+  font-size: 0.85rem;
+}
+
+
+/* Announcement Table */
+.announcements-table {
+  width: 100%;
+  border-collapse: collapse;
+  background-color: #0f1a2e; /* deep navy background */
+  box-shadow: 0 2px 6px rgba(0,0,0,0.25);
+  border-radius: 8px;
+  margin-top: 15px;
+  overflow: hidden;
+}
+
+.announcements-table th,
+.announcements-table td {
+  padding: 0.75rem 1rem;
+  text-align: left;
+  border-bottom: 1px solid rgba(255,255,255,0.05); /* subtle divider */
+  color: #d5d9e3; /* light text */
+}
+
+
+/* Header */
+.announcements-table thead {
+  background-color: #1e3358; /* muted navy blue */
+  color: #e8ecf4; /* soft white-blue text */
+}
+
+/* Hover effect */
+.announcements-table tbody tr:hover {
+  background-color: #16233b; /* lighter navy */
+}
+
+/* Tasks table */
+.tasks-table {
+  width: 100%;
+  border-collapse: collapse;
+  background-color: #0f1a2e; /* deep navy background */
+  box-shadow: 0 2px 6px rgba(0,0,0,0.25);
+  border-radius: 8px;
+  margin-top: 15px;
+  overflow: hidden;
+}
+
+.tasks-table th,
+.tasks-table td {
+  padding: 0.75rem 1rem;
+  text-align: left;
+  border-bottom: 1px solid rgba(255,255,255,0.05); /* subtle divider */
+  color: #d5d9e3; /* light text */
+}
+
+.tasks-table thead {
+  background-color: #1e3358; /* muted navy blue */
+  color: #e8ecf4; /* soft white-blue text */
+}
+
+
+.tasks-table tbody tr:hover {
+  background-color: #16233b; /* lighter navy */
+
+}
+
+
+.task-table td .status {
+  display: inline-block;
+  padding: 0.3rem 0.6rem;
+  border-radius: 12px;
+  font-size: 0.85rem;
+  font-weight: bold;
+  text-transform: capitalize;
+}
+
+.status.pending {
+   background-color: #b45309; /* warm amber */
+  color: #ffeb99; /* soft yellow text */
+}
+
+.status.performed {
+  background-color: #065f46; /* deep emerald */
+  color: #a7f3d0; /* mint green text */
+}
+
+.status.missed {
+  background-color: #7f1d1d; /* deep red */
+  color: #f2cdcd;
+
+}
+.edit-button {
+  background-color: #d4a72c; /* warm gold */
+  color: #1b1b1b;
+}
+
+.edit-button:hover {
+  background-color: #b98c1f;
+}
+
+.delete-button {
+  background-color: #7f1d1d; /* deep red */
+  color: #fca5a5;
+}
+
+.delete-button:hover {
+  background-color: #661414;
+}
+
+/* Responsive */
+@media (max-width: 600px) {
+  #tasks.card {
+    padding: 1.2rem;
+  }
+  #tasks .card-header h2 {
+    font-size: 1.2rem;
+  }
+  #tasks select,
+  #tasks input[type="text"],
+  #tasks .action-button {
+    font-size: 14px;
+  }
+}
+#deleteAnnouncementModal .modal-overlay,
+#removeMemberModal .modal-overlay,
+#deleteModal .modal-overlay,
+#taskDeleteModal .modal-overlay{
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(10, 15, 28, 0.75);
+  display: none; /* HIDE BY DEFAULT */
+  justify-content: center;
+  align-items: center;
+  z-index: 9999;
+  backdrop-filter: blur(2px);
+}
+
+
+/* 🟦 Modal Box */
+#deleteAnnouncementModal .modal-content,
+#removeMemberModal .modal-content,
+#deleteModal .modal-content,
+#taskDeleteModal .modal-content{
+  position: relative;      /* required for close button */
+  background-color: #1a2333; /* deep dark navy */
+  padding: 24px;
+  width: 380px;
+  border-radius: 12px;
+  color: #d5d9e3;
+  text-align: center;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.5);
+  animation: popIn 0.25s ease-out;
+}
+
+/* 🔥 Title */
+#deleteAnnouncementModal .modal-content h3,
+#removeMemberModal .modal-content h3,
+#deleteModal .modal-content h3,
+#taskDeleteModal .modal-content h3{
+  margin-bottom: 10px;
+  color: #ff6b6b;
+  font-size: 1.2rem;
+}
+
+/* 📝 Message */
+#deleteAnnouncementModal .modal-content p,
+#removeMemberModal .modal-content p,
+#deleteModal .modal-content p,
+#taskDeleteModal .modal-content p{
+  margin-bottom: 20px;
+  color: #e8ecf4;
+}
+
+/* ❌ Close Button */
+#deleteAnnouncementModal .close-button,
+#removeMemberModal .close-button,
+#deleteModal .close-button,
+#taskDeleteModal .close-button{
+  background: none;
+  border: none;
+  color: #8892a5;
+  font-size: 0.9rem;
+  cursor: pointer;
+  position: absolute;
+  top: 12px;
+  right: 14px;
+}
+
+#deleteAnnouncementModal .close-button:hover,
+#removeMemberModal .close-button:hover,
+#deleteModal .close-button:hover,
+#taskDeleteModal .close-button:hover{
+  color: #ffffff;
+}
+
+/* 🔘 Buttons Wrapper */
+#deleteAnnouncementModal .button-wrapper,
+#removeMemberModal .button-wrapper,
+#deleteModal .button-wrapper,
+#taskDeleteModal .button-wrapper{
+  display: flex;
+  justify-content: space-between;
+  margin-top: 20px;
+}
+
+/* 🟥 Delete Button (Danger) */
+#deleteAnnouncementModal .action-button.danger,
+#removeMemberModal .action-button.danger,
+#deleteModal .action-button.danger,
+#taskDeleteModal .action-button.danger{
+  background-color: #7f1d1d; /* deep red */
+  color: #fca5a5; /* soft pink text */
+  border: none;
+  padding: 10px 18px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: bold;
+}
+
+#deleteAnnouncementModal .action-button.danger:hover,
+#removeMemberModal .action-button.danger:hover,
+#deleteModal .action-button.danger:hover,
+#taskDeleteModal .action-button.danger:hover{
+  background-color: #b91c1c;
+}
+
+/* 🟦 Cancel Button */
+#deleteAnnouncementModal .action-button,
+#removeMemberModal .action-button,
+#deleteModal .action-button,
+#taskDeleteModal .action-button{
+  background-color: #253659;
+  color: #d5d9e3;
+  border: none;
+  padding: 10px 18px;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+#deleteAnnouncementModal .action-button:hover,
+#removeMemberModal .action-button:hover,
+#deleteModal .action-button:hover,
+#taskDeleteModal .action-button:hover{
+  background-color: #1e2b45;
+}
+
+/* ✨ Pop-in Animation */
+@keyframes popIn {
+  from { transform: scale(0.8); opacity: 0; }
+  to   { transform: scale(1); opacity: 1; }
+}

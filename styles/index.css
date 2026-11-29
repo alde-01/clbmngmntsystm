@@ -1,0 +1,160 @@
+:root {
+  --bg: #2d3843ff;           
+  --text: #ffffff;        
+  --accent: #5dade2;       
+  --hover: #154360;        
+}
+
+body.dark-mode {
+  --bg: #1b2631;          
+  --text: #ecf0f1;       
+  --accent: #3498db;      
+  --hover: #1a5276;     
+}
+
+body {
+  background-color: var(--bg);
+  color: var(--text);
+  font-family: 'Segoe UI', sans-serif;
+  margin: 0;
+  padding: 0;
+}
+
+.hero {
+  background-image: url('../assets/bg1.jpg'); 
+  background-size: cover;
+  background-position: center;
+  position: relative;
+  height: 250px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.overlay {
+  background-color: rgba(0, 0, 0, 0.5);
+  color: white;
+  text-align: center;
+  padding: 20px;
+  width: 100%;
+  position: relative;
+}
+
+.logo {
+  width: 80px;
+  height: auto;
+  margin-bottom: 10px;
+}
+header h1 {
+  font-size: 1.8em;
+  margin: 10px 0;
+  text-transform: uppercase;
+  color: #81b3d5ff; 
+  text-shadow: 2px 2px 2px #000000; 
+  font-family: Cambria, Cochin, Georgia, Times, 'Times New Roman', serif;
+}
+
+header p {
+  font-size: 1em;
+  margin-bottom: 10px;
+}
+
+.toggle {
+  position: absolute;
+  top: 15px;
+  right: 15px;
+  background: none;
+  border: 2px solid white;
+  color: white;
+  padding: 5px 10px;
+  border-radius: 5px;
+  cursor: pointer;
+}
+
+main {
+  padding: 30px 20px;
+  max-width: 950px;
+  margin: auto;
+}
+
+section {
+  margin-bottom: 40px;
+}
+
+h2 {
+  color: var(--accent);
+  margin-bottom: 10px;
+}
+
+ul {
+  list-style: none;
+  padding: 0;
+}
+
+li {
+  margin-bottom: 10px;
+}
+
+.button {
+  display: inline-block;
+  margin: 10px 5px;
+  padding: 12px 24px;
+  background-color: var(--accent);
+  color: white;
+  border: none;
+  border-radius: 5px;
+  text-decoration: none;
+  font-size: 16px;
+  transition: background-color 0.3s ease;
+}
+
+.button:hover {
+  background-color: var(--hover);
+}
+
+footer {
+  text-align: center;
+  padding: 20px;
+  font-size: 14px;
+  font-weight: bold;
+  background-color: #487694ff;
+  color: #bdc3c7;
+}
+
+.horizontal-scroll {
+  display: flex;
+  overflow-x: auto;
+  gap: 20px;
+  padding-bottom: 10px;
+  scroll-snap-type: x mandatory;
+}
+
+.club-card {
+  flex: 0 0 auto;
+  scroll-snap-align: start;
+  background-color: rgba(255, 255, 255, 0.05);
+  border: 1px solid var(--accent);
+  border-radius: 10px;
+  padding: 20px;
+  text-align: center;
+  width: 220px;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+  color: var(--text);
+  transition: transform 0.2s ease;
+}
+
+.club-card:hover {
+  transform: translateY(5px);
+  background-color: rgba(255, 255, 255, 0.1);
+}
+
+.club-card h3 {
+  margin-top: 0;
+  color: var(--accent);
+}
+
+.club-card .button {
+  margin-top: 10px;
+  display: inline-block;
+}
+
